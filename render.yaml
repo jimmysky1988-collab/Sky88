@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sky-ai-bridge
+    runtime: python
+    plan: free
+    buildCommand: "echo 'No external packages required'"
+    startCommand: "python app.py"
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SKY_AI_ACCESS_TOKEN
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: CLAUDE_MODEL
+        sync: false
