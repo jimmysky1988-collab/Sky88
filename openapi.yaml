@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: SKY AI Bridge
+  version: 1.0.0
+  description: Mengirim tugas ke SKY AI; OpenAI membuat draf dan Claude meninjau hasilnya.
+servers:
+  - url: https://sky88.jimmysky1988.workers.dev
+paths:
+  /health:
+    get:
+      operationId: checkSkyAIHealth
+      summary: Periksa status layanan SKY AI
+      responses:
+        "200":
+          description: Layanan merespons
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }
+                  service: { type: string }
+  /run:
+    post:
+      operationId: runSkyAITask
+      summary: Jalankan tugas melalui OpenAI lalu Claude
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [task]
+              properties:
+                task:
+                  type: string
+                  minLength: 1
+                  maxLength: 20000
+      responses:
+        "200":
+          description: Draf OpenAI dan hasil tinjauan Claude
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  draft: { type: string }
+                  reviewed_result: { type: string }
+        "401":
+          description: Token akses tidak valid
+        "400":
+          description: Konfigurasi atau permintaan bermasalah
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
